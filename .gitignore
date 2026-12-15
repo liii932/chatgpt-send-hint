@@ -1,0 +1,18 @@
+# Build products and local copies
+/build/
+/bin/
+/obj/
+*.exe
+*.pdb
+*.tmp
+
+# Personal text saved by the portable app
+提示语.txt
+提示语.txt.*.tmp
+
+# Windows and IDE state
+Thumbs.db
+Desktop.ini
+.vs/
+*.user
+*.suo
