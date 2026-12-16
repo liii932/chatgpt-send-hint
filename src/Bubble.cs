@@ -12,6 +12,23 @@ internal static class Bubble
     internal static readonly Color Surface = Color.FromArgb(45,45,45);
     internal static readonly Color Border = Color.FromArgb(56,56,56);
     internal static readonly Color Foreground = Color.FromArgb(244,244,244);
+    internal static readonly string Typeface = ChooseTypeface("Noto Sans SC", "Microsoft YaHei UI");
+
+    // Font(string, ...) silently substitutes the default font for a missing family.
+    // Resolve once so measurement and painting keep the same Chinese fallback.
+    internal static string ChooseTypeface(params string[] names)
+    {
+        foreach (var name in names)
+        {
+            try
+            {
+                using (var family = new FontFamily(name))
+                    if (family.IsStyleAvailable(FontStyle.Regular)) return name;
+            }
+            catch (ArgumentException) { /* This family is not installed. */ }
+        }
+        return SystemFonts.MessageBoxFont.Name;
+    }
 
     internal static GraphicsPath Rounded(RectangleF box, float radius)
     {
@@ -69,7 +86,7 @@ internal static class Bubble
         int px(float dips) => Math.Max(1, (int)Math.Round(dips*scale));
         int margin = Padding(dpi), inner = px(13), step = px(18);
         int usable = Math.Max(px(25), Math.Min(px(300),availableWidth-2*(inner+margin)));
-        using (var font = new Font("Microsoft YaHei UI",13*scale,FontStyle.Regular,GraphicsUnit.Pixel))
+        using (var font = new Font(Typeface,13*scale,FontStyle.Regular,GraphicsUnit.Pixel))
         using (var measure = new Bitmap(1,1))
         using (var metrics = Graphics.FromImage(measure))
         using (var format = (StringFormat)StringFormat.GenericTypographic.Clone())

@@ -48,6 +48,18 @@ internal static partial class Checks
     static void Rendering(string output)
     {
         int n = tests;
+        const string missing = "SendHint Missing Font 883a";
+        using (var noto = new Font("Noto Sans SC",13,GraphicsUnit.Pixel))
+        using (var yahei = new Font("Microsoft YaHei UI",13,GraphicsUnit.Pixel))
+        {
+            string fallback = yahei.FontFamily.GetName(1033) == "Microsoft YaHei UI"
+                ? "Microsoft YaHei UI" : SystemFonts.MessageBoxFont.Name;
+            string expected = noto.FontFamily.GetName(1033) == "Noto Sans SC" ? "Noto Sans SC" : fallback;
+            Check(Bubble.Typeface == expected,"preferred tooltip typeface");
+            Check(Bubble.ChooseTypeface(missing,"Microsoft YaHei UI") == fallback,"Chinese font fallback");
+            Check(Bubble.ChooseTypeface(missing) == SystemFonts.MessageBoxFont.Name,"system font fallback");
+            Console.WriteLine("Tooltip font: {0}",Bubble.Typeface);
+        }
         foreach (int dpi in new[]{96,120,144,192,240})
         {
             int pad = Bubble.Padding(dpi);

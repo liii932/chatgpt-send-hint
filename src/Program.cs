@@ -11,7 +11,7 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("发送提示")]
 [assembly: AssemblyDescription("鼠标悬停在 ChatGPT 发送箭头上时显示自定义提示语")]
 [assembly: AssemblyProduct("发送提示")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
 
 internal static class Native
 {
